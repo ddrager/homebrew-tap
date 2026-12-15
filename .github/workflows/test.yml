@@ -1,0 +1,22 @@
+name: Test cask
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install from this checkout and verify the app
+        run: |
+          brew tap ddrager/tap "$GITHUB_WORKSPACE"
+          brew install --cask ddrager/tap/dive-bar
+          codesign --verify --strict "/Applications/Dive Bar.app"
+          test "$(plutil -extract CFBundleIdentifier raw '/Applications/Dive Bar.app/Contents/Info.plist')" = io.github.ddrager.divebar.mac
+          brew uninstall --cask dive-bar
+          test ! -e "/Applications/Dive Bar.app"
