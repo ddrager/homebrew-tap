@@ -9,7 +9,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - name: Install from this checkout and verify the app
@@ -17,6 +17,7 @@ jobs:
           brew tap ddrager/tap "$GITHUB_WORKSPACE"
           brew install --cask ddrager/tap/dive-bar
           codesign --verify --strict "/Applications/Dive Bar.app"
+          codesign -dvvv "/Applications/Dive Bar.app" 2>&1 | grep -E 'flags=.*[(,]runtime[,)]'
           test "$(plutil -extract CFBundleIdentifier raw '/Applications/Dive Bar.app/Contents/Info.plist')" = io.github.ddrager.divebar.mac
           brew uninstall --cask dive-bar
           test ! -e "/Applications/Dive Bar.app"
