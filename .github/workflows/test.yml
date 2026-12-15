@@ -17,6 +17,8 @@ jobs:
           brew tap ddrager/tap "$GITHUB_WORKSPACE"
           brew install --cask ddrager/tap/dive-bar
           codesign --verify --strict "/Applications/Dive Bar.app"
+          test -s "/Applications/Dive Bar.app/Contents/Resources/DiveBar.icns"
+          test -s "/Applications/Dive Bar.app/Contents/Resources/MenuTemplate.png"
           codesign -dvvv "/Applications/Dive Bar.app" 2>&1 | grep -E 'flags=.*[(,]runtime[,)]'
           test "$(plutil -extract CFBundleIdentifier raw '/Applications/Dive Bar.app/Contents/Info.plist')" = io.github.ddrager.divebar.mac
           brew uninstall --cask dive-bar

@@ -16,11 +16,11 @@ Quit any other copy of Dive Bar, then open the installed helper.
 open "/Applications/Dive Bar.app"
 ```
 
-Grant Accessibility to Dive Bar in System Settings → Privacy & Security. Connect the BUSY Bar using a USB data cable. Install version 1.1 on both sides. In the Dive menu, select Pair BUSY Bar only if the code matches your device. Repeat after reconnecting or restarting either app. Follow the [setup instructions](https://github.com/ddrager/dive-bar#connect-your-mac) to install the device package and complete setup.
+Grant Accessibility to Dive Bar in System Settings → Privacy & Security. Connect the BUSY Bar using a USB data cable. Install version 1.1.1 on both sides. Look for the orange parachute icon. If the bar shows ALLOW MAC even with the switch on, choose **Dive → Fix Accessibility…** and follow the steps for replacing a stale entry. In the Dive menu, select Pair BUSY Bar only if the code matches your device. Repeat after reconnecting or restarting either app. Follow the [setup instructions](https://github.com/ddrager/dive-bar#connect-your-mac) to install the device package and complete setup.
 
 ## How this build works
 
-Homebrew verifies the versioned source archive against the [cask’s SHA-256](Casks/dive-bar.rb). The cask runs the [Swift build script](https://github.com/ddrager/dive-bar/blob/1.1.0/mac/build.sh) as your user before installing the bundle. Your Mac builds and ad hoc signs the app with Hardened Runtime enabled. This release is not Apple-notarized. The cask leaves Gatekeeper and quarantine settings alone. After an update, macOS may ask you to grant Accessibility again.
+Homebrew verifies the versioned source archive against the [cask’s SHA-256](Casks/dive-bar.rb). The cask runs the [Swift build script](https://github.com/ddrager/dive-bar/blob/1.1.1/mac/build.sh) as your user before installing the bundle. Your Mac builds and ad hoc signs the app with Hardened Runtime enabled. This release is not Apple-notarized. The cask leaves Gatekeeper and quarantine settings alone. After an update, macOS may ask you to grant Accessibility again.
 
 ## Update or remove
 
