@@ -11,10 +11,14 @@ cask "dive-bar" do
 
   app "Dive Bar.app"
 
-  preflight do
-    system_command "/bin/bash",
-                   args: [staged_path/"mac/build.sh", staged_path],
-                   env:  { "SIGN_IDENTITY" => "-" }
+  preflight_steps do
+    run "/bin/bash",
+        args: ["{{staged_path}}/mac/build.sh", "{{staged_path}}"],
+        env:  {
+          "SIGN_IDENTITY"           => "-",
+          "CLANG_MODULE_CACHE_PATH" => "{{temp}}/modules",
+          "SWIFT_MODULECACHE_PATH"  => "{{temp}}/modules",
+        }
   end
 
   caveats <<~EOS
